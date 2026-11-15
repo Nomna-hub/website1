@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Fashe Website</title>
+</head>
+<body>
+
+    <!----top-bar---->
+
+    <header class="top-bar">
+        <h1>Fashe
+            <span>.</span>
+        </h1>
+        <button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu">
+            <span class="mobile-menu-toggle__line"></span>
+            <span class="mobile-menu-toggle__line"></span>
+            <span class="mobile-menu-toggle__line"></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Shop</a>
+                    <ul class="dropdown">
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </li>
+                <li><a href="">Product</a></li>
+                <li class="has-dropdown">
+                    <a href="#">Blog</a>
+                    <ul class="dropdown">
+                        <li><a href="#">All Posts</a></li>
+                        <li><a href="#">Single Post</a></li>
+                    </ul>
+                </li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contant</a></li>
+            </ul>
+        </nav>
+        <button class="mobile-nav-backdrop" type="button" aria-label="Close menu" hidden></button>
+        <div class="header-icons">
+               <i class="bi bi-search"></i>
+               <i class="bi bi-person"></i>
+               <i class="bi bi-bag"></i>
+            </div>
+        </header>
+
+    <!---Section-Baner---->
+
+        <section class="baner">
+            <div class="banner-content">
+                <p class="banner-eyebrow">New season</p>
+                <h2 class="banner-title">New season <br>essentials</h2>
+                <p class="banner-description">Considered pieces, made to be worn every day.</p>
+                <a class="banner-button" href="#">Shop now</a>
+            </div>
+        </section>
+
+    <!---Section-Marque---->
+
+    <section class="section-flush" aria-label="Store announcements">
+        <div class="marquee__track" style="--duration:34s;">
+            <div class="marquee__group">
+                <span>Free shipping on orders over $50</span>
+                <span>New arrivals every week</span>
+                <span>Easy returns within 30 days</span>
+            </div>
+            <div class="marquee__group" aria-hidden="true">
+                <span>Free shipping on orders over $50</span>
+                <span>New arrivals every week</span>
+                <span>Easy returns within 30 days</span>
+            </div>
+        </div>
+    </section>
+
+    <!-----Shope-Category----->
+    
+    <section class="shop-category">
+        <div class="page-width">
+         <div class="section-header">
+            <div class="section-header__text">
+             <h1 class="h1">Shop by Category</h1></div>
+            </div>
+        </div> 
+        <div class="grid">
+            <div class="collection-card">
+                <img src="images/img2.png" class="product-image" alt="Collection item">
+                <div class="collection-card__content">
+                    <span>Accessories</span>
+                    <a href="#" class="collection-card__link">Shop now</a>
+                </div>
+            </div>
+
+             <div class="collection-card">
+                <img src="images/img3.png" class="product-image" alt="Collection item">
+                <div class="collection-card__content">
+                    <span>Jewellery</span>
+                    <a href="#" class="collection-card__link">Shop now</a>
+                </div>
+            </div>
+
+             <div class="collection-card">
+                <img src="images/img4.png" class="product-image" alt="Collection item">
+                <div class="collection-card__content">
+                    <span>Bags</span>
+                    <a href="#" class="collection-card__link">Shop now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+      <!----new-arrivals---->
+    <section class="new-arrivals">
+        <div class="new-arrivals__inner">
+            <div class="new-arrivals__header">
+                <div>
+                    <span class="new-arrivals__eyebrow">Just landed</span>
+                    <h2 class="new-arrivals__title">New arrivals</h2>
+                </div>
+                <a href="shop.html" class="button button--outline button--small">View all</a>
+            </div>
+        </div>
+        
+        <div class="grid grid--products" style="--columns: 4;">
+            <article class="product-card">
+                <img class="product-card__image" src="images/img5.jpg" alt="Cream knit poncho with fringe">
+                <div class="product-card__info">
+                    <h3>Cotton Knit Poncho</h3>
+                    <span class="product-card__price">$24.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img6.jpg" alt="Black leather biker jacket">
+                <div class="product-card__info">
+                    <h3>Leather Biker Jacket</h3>
+                    <span class="product-card__price">$18.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img7.jpg" alt="Rust-colored bomber jacket">
+                <div class="product-card__info">
+                    <h3>Suede Bomber Jacket</h3>
+                    <span class="product-card__price">$22.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img8.jpg" alt="Graphic white cotton T-shirt">
+                <div class="product-card__info">
+                    <h3>Graphic Cotton Tee</h3>
+                    <span class="product-card__price">$26.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img9.jpg" alt="Blue three-piece suit">
+                <div class="product-card__info">
+                    <h3>Tailored Three-Piece Suit</h3>
+                    <span class="product-card__price">$32.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img4.png" alt="Beige canvas tote bag">
+                <div class="product-card__info">
+                    <h3>Canvas Tote Bag</h3>
+                    <span class="product-card__price">$28.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img10.jpg" alt="Navy everyday backpack">
+                <div class="product-card__info">
+                    <h3>Everyday Backpack</h3>
+                    <span class="product-card__price">$21.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+            <article class="product-card">
+                <img class="product-card__image" src="images/img11.jpg" alt="Brown leather wallet">
+                <div class="product-card__info">
+                    <h3>Leather Wallet</h3>
+                    <span class="product-card__price">$16.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+        </div>
+    </section>
+     <!----made-to-last---->
+    <section class="made-to-last" aria-labelledby="made-to-last-title">
+       <div class="page-width">
+        <div class="image-with-text">
+            <div class="image-with-text__media is-visible" data-animate>
+                <div class="media media--landscape">
+                    <img src="images/img12.jpg">
+                </div>
+            </div>
+
+            <div class="image-with-text__content stack is-visible" data-animate>
+                <h2 class="h2" id="made-to-last-title">Made to last</h2>
+                <div class="rte">
+                    <p>Natural fibres, considered construction and a fit that holds its shape.<br>
+                        We would rather sell you one jacket you keep for ten years than three you replace every season.</p>
+                </div>
+                <div>
+                    <a href="About.html" class="button button--outline">Our story</a>
+                </div>
+            </div>
+        </div>
+       </div>
+    </section>
+    <!----why-shop---->
+    <section class="why-shop">
+        <h1>Why shop with us</h1>
+        
+        <div class="shop-container">
+            <div class="shop-box">
+                <h3>Free shipping</h3>
+                <p>On all orders over $100, worldwide.</p>
+            </div>
+            
+            <div class="shop-box">
+                <h3>30 day returns</h3>
+                <p>Not right? Send it back, no questions.</p>
+            </div>
+            
+            <div class="shop-box">
+                <h3>Made responsibly</h3>
+                <p>Traceable materials and fair factories.</p>
+            </div>
+        </div>
+    </section>
+    <!----jurnal---->
+    <section class="jurnal">
+        <div class="page-width">
+            <header class="jurnal__header">
+                <h2 class="jurnal__title">Journal</h2>
+                <a class="jurnal__all-posts" href="#">All posts</a>
+            </header>
+            <div class="grid jurnal__grid">
+                <article class="article-card is-visible" data-animate>
+                    <img src="images/img13.jpg" alt="Clothing displayed in a fashion boutique">
+                    <p class="article-card__meta">12 August 2026 · Style</p>
+                    <h3>The white shirt that goes with everything</h3>
+                    <p>One shirt, six ways. How a single well-cut white shirt quietly does most of the work in a considered wardrobe.</p>
+                </article>
+                <article class="article-card is-visible" data-animate>
+                    <img src="images/img14.jpg" alt="A person wearing a versatile capsule wardrobe">
+                    <p class="article-card__meta">28 July 2026 · Guides</p>
+                    <h3>How to build a capsule wardrobe that lasts</h3>
+                    <p>Fewer, better pieces. A practical method for cutting a wardrobe down to the things you actually reach for.</p>
+                </article>
+                <article class="article-card is-visible" data-animate>
+                    <img src="images/img15.jpg" alt="Smiling woman wearing a red top">
+                    <p class="article-card__meta">9 July 2026 · Care</p>
+                    <h3>Caring for natural fibres so they last a decade</h3>
+                    <p>Wool, linen and cotton all want different things. A short guide to washing, drying and storing them properly.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!----site-footer---->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <h2>Fashe</h2>
+                <p>Modern wardrobe essentials, made to last. Fewer, better pieces in natural fibres.</p>
+                <div class="site-footer__socials" aria-label="Social media">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Shop">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="#">Clothing</a></li>
+                    <li><a href="#">Bags</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Jewellery</a></li>
+                    <li><a href="#">Shoes</a></li>
+                </ul>
+            </nav>
+
+            <nav class="site-footer__links" aria-label="Help">
+                <h2>Help</h2>
+                <ul>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-footer__newsletter">
+                <h2>Newsletter</h2>
+                <p>New arrivals and offers, straight to your inbox.</p>
+                <form class="site-footer__form">
+                    <label class="site-footer__visually-hidden" for="footer-email">Email address</label>
+                    <input id="footer-email" name="email" type="email" placeholder="Email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            const $menuToggle = $(".mobile-menu-toggle");
+            const $navigation = $("#primary-navigation");
+            const $menuBackdrop = $(".mobile-nav-backdrop");
+
+            if (!$menuToggle.length || !$navigation.length || !$menuBackdrop.length) {
+                return;
+            }
+
+            const setMenuOpen = (isOpen) => {
+                $navigation.toggleClass("is-open", isOpen);
+                $menuToggle.toggleClass("is-open", isOpen)
+                    .attr("aria-expanded", String(isOpen))
+                    .attr("aria-label", isOpen ? "Close menu" : "Open menu");
+                $menuBackdrop.prop("hidden", !isOpen);
+                $("body").toggleClass("menu-open", isOpen);
+            };
+
+            $menuToggle.on("click", function () {
+                setMenuOpen($menuToggle.attr("aria-expanded") !== "true");
+            });
+            $menuBackdrop.on("click", function () {
+                setMenuOpen(false);
+            });
+            $navigation.on("click", "a", function () {
+                if (!$(this).parent().hasClass("has-dropdown")) {
+                    setMenuOpen(false);
+                }
+            });
+            $(document).on("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMenuOpen(false);
+                }
+            });
+            $(window).on("resize", function () {
+                if (window.innerWidth > 900 && $menuToggle.attr("aria-expanded") === "true") {
+                    setMenuOpen(false);
+                }
+            });
+        });
+    </script>
+
+    
+</body>
+</html>
