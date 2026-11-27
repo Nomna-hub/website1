@@ -1,0 +1,295 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Shop All — Fashe Website</title>
+</head>
+<body>
+
+    <header class="top-bar All-prducts">
+        <div class="header-left">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
+                <span class="mobile-menu-toggle__line"></span>
+                <span class="mobile-menu-toggle__line"></span>
+                <span class="mobile-menu-toggle__line"></span>
+            </button>
+            <h1>Fashe<span>.</span></h1>
+        </div>
+
+        <nav id="primary-navigation" aria-label="Main navigation">
+            <div class="mobile-nav-header">
+                <span>Menu</span>
+                <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="shop.html">Shop <i class="bi bi-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="shop.html">All Products</a></li>
+                        <li><a href="shop.html">Accessories</a></li>
+                        <li><a href="shop.html">Jewellery</a></li>
+                        <li><a href="shop.html">Bags</a></li>
+                    </ul>
+                </li>
+                <li><a href="Products.html">Products</a></li>
+                <li class="has-dropdown">
+                    <a href="index.html#journal">Blog <i class="bi bi-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="index.html#journal">All Posts</a></li>
+                        <li><a href="index.html#latest-post">Latest Story</a></li>
+                    </ul>
+                </li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-icons">
+            <i class="bi bi-search" aria-label="Search"></i>
+            <i class="bi bi-person" aria-label="Account"></i>
+            <i class="bi bi-bag" aria-label="Shopping bag"></i>
+        </div>
+    </header>
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+    <section class="shope-all">
+        <h1 class="h1">Shop all</h1>
+        <span>Every piece in the current collection.</span>
+    </section>
+
+    <section class="shop-filter" aria-label="Filter and sort products">
+        <div class="filter-group">
+            <div class="filter-box" data-filter="category">
+                <button class="filter-btn" type="button">Category <span>⌄</span></button>
+                <div class="filter-menu">
+                    <label><input type="checkbox" value="accessories"> Accessories</label>
+                    <label><input type="checkbox" value="bags"> Bags</label>
+                    <label><input type="checkbox" value="clothing"> Clothing</label>
+                    <label><input type="checkbox" value="jewelry"> Jewelry</label>
+                    <label><input type="checkbox" value="shoes"> Shoes</label>
+                </div>
+            </div>
+
+            <div class="filter-box" data-filter="colour">
+                <button class="filter-btn" type="button">Colour <span>⌄</span></button>
+                <div class="filter-menu">
+                    <label><input type="checkbox" value="black"> Black</label>
+                    <label><input type="checkbox" value="blue"> Blue</label>
+                    <label><input type="checkbox" value="brown"> Brown</label>
+                    <label><input type="checkbox" value="cream"> Cream</label>
+                    <label><input type="checkbox" value="gold"> Gold</label>
+                    <label><input type="checkbox" value="green"> Green</label>
+                    <label><input type="checkbox" value="pink"> Pink</label>
+                    <label><input type="checkbox" value="white"> White</label>
+                </div>
+            </div>
+
+            <div class="filter-box" data-filter="size">
+                <button class="filter-btn" type="button">Size <span>⌄</span></button>
+                <div class="filter-menu">
+                    <label><input type="checkbox" value="xs"> XS</label>
+                    <label><input type="checkbox" value="s"> S</label>
+                    <label><input type="checkbox" value="m"> M</label>
+                    <label><input type="checkbox" value="l"> L</label>
+                    <label><input type="checkbox" value="xl"> XL</label>
+                    <label><input type="checkbox" value="xxl"> XXL</label>
+                </div>
+            </div>
+
+            <div class="filter-box" data-filter="price">
+                <button class="filter-btn" type="button">Price <span>⌄</span></button>
+                <div class="filter-menu price-menu">
+                    <label>From <input type="number" id="priceMin" min="0" placeholder="0"></label>
+                    <label>To <input type="number" id="priceMax" min="0" placeholder="500"></label>
+                </div>
+            </div>
+
+            <button class="clear-btn" id="clearFilters" type="button">Clear</button>
+        </div>
+
+        <div class="sort-box">
+            <label for="sortProducts">Sort By</label>
+            <select id="sortProducts">
+                <option value="featured">Featured</option>
+                <option value="low-to-high">Price: Low to High</option>
+                <option value="high-to-low">Price: High to Low</option>
+                <option value="newest">Newest</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="new-arrivals" id="new-arrivals">
+        <div class="new-arrivals__inner">
+            <div class="new-arrivals__header">
+                <div>
+                    <span class="new-arrivals__eyebrow">Just landed</span>
+                    <h2 class="new-arrivals__title">New arrivals</h2>
+                </div>
+                <a href="shop.html" class="button button--outline button--small">View all</a>
+            </div>
+        </div>
+
+        <div class="grid grid--products" style="--columns: 4;">
+            <article class="product-card" data-category="clothing" data-colour="cream" data-size="s,m,l">
+                <img class="product-card__image" src="images/img5.jpg" alt="Cream knit poncho">
+                <div class="product-card__info">
+                    <h3>Cotton Knit Poncho</h3>
+                    <span class="product-card__price">$24.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="black" data-size="m,l,xl">
+                <img class="product-card__image" src="images/img6.jpg" alt="Black leather jacket">
+                <div class="product-card__info">
+                    <h3>Leather Biker Jacket</h3>
+                    <span class="product-card__price">$18.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="brown" data-size="s,m,l">
+                <img class="product-card__image" src="images/img7.jpg" alt="Rust bomber jacket">
+                <div class="product-card__info">
+                    <h3>Suede Bomber Jacket</h3>
+                    <span class="product-card__price">$22.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="white" data-size="xs,s,m,l,xl">
+                <img class="product-card__image" src="images/img8.jpg" alt="White cotton T-shirt">
+                <div class="product-card__info">
+                    <h3>Graphic Cotton Tee</h3>
+                    <span class="product-card__price">$26.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="blue" data-size="m,l,xl">
+                <img class="product-card__image" src="images/img9.jpg" alt="Blue three-piece suit">
+                <div class="product-card__info">
+                    <h3>Tailored Three-Piece Suit</h3>
+                    <span class="product-card__price">$32.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="bags" data-colour="cream" data-size="m,l">
+                <img class="product-card__image" src="images/img4.png" alt="Beige tote bag">
+                <div class="product-card__info">
+                    <h3>Canvas Tote Bag</h3>
+                    <span class="product-card__price">$28.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="bags" data-colour="blue" data-size="m,l">
+                <img class="product-card__image" src="images/img10.jpg" alt="Navy backpack">
+                <div class="product-card__info">
+                    <h3>Everyday Backpack</h3>
+                    <span class="product-card__price">$21.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="accessories" data-colour="brown" data-size="s,m">
+                <img class="product-card__image" src="images/img11.jpg" alt="Brown leather wallet">
+                <div class="product-card__info">
+                    <h3>Leather Wallet</h3>
+                    <span class="product-card__price">$16.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="white" data-size="s,m,l,xl">
+                <img class="product-card__image" src="images/img18.jpg" alt="Fashion shirt">
+                <div class="product-card__info">
+                    <h3>Classic Casual Shirt</h3>
+                    <span class="product-card__price">$30.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="pink" data-size="xs,s,m,l">
+                <img class="product-card__image" src="images/img17.jpg" alt="Fashion dress">
+                <div class="product-card__info">
+                    <h3>Elegant Summer Dress</h3>
+                    <span class="product-card__price">$35.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="shoes" data-colour="black" data-size="m,l,xl">
+                <img class="product-card__image" src="images/img16.jpg" alt="Fashion shoes">
+                <div class="product-card__info">
+                    <h3>Casual Fashion Shoes</h3>
+                    <span class="product-card__price">$27.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+
+            <article class="product-card" data-category="clothing" data-colour="green" data-size="s,m,l,xl">
+                <img class="product-card__image" src="images/img15.jpg" alt="Fashion collection">
+                <div class="product-card__info">
+                    <h3>Premium Fashion Jacket</h3>
+                    <span class="product-card__price">$40.00</span>
+                </div>
+                <button class="product-card__button" type="button">Add to cart</button>
+            </article>
+        </div>
+    </section>
+
+    <!----site-footer---->
+    <footer class="site-footer" id="contact">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <h2>Fashe</h2>
+                <p>Modern wardrobe essentials, made to last. Fewer, better pieces in natural fibres.</p>
+                <div class="site-footer__socials" aria-label="Social media">
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Shop">
+                <h2>Shop</h2>
+                <ul>
+                    <li><a href="shop.html">Clothing</a></li>
+                    <li><a href="shop.html">Bags</a></li>
+                    <li><a href="shop.html">Accessories</a></li>
+                    <li><a href="shop.html">Jewellery</a></li>
+                    <li><a href="shop.html">Shoes</a></li>
+                </ul>
+            </nav>
+
+            <nav class="site-footer__links" aria-label="Help">
+                <h2>Help</h2>
+                <ul>
+                    <li><a href="Contact.html">Contact us</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-footer__newsletter">
+                <h2>Newsletter</h2>
+                <p>New arrivals and offers, straight to your inbox.</p>
+                <form class="site-footer__form">
+                    <label class="site-footer__visually-hidden" for="footer-email-shop">Email address</label>
+                    <input id="footer-email-shop" name="email" type="email" placeholder="Email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
