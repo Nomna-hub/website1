@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Relive Medical Website</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <a href="#" class="logo">
+            <img src="image/logo.png" alt="Relive logo">
+            <h1>Relive</h1>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#products">Products</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="login-btn">Log In <span>➜</span></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="hero" id="home">
+        <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-icon">↗</span> Learn. Grow. Succeed.</p>
+            <h2><strong>Enhance Your Skills with</strong><span>Guided Online Learning</span></h2>
+            <p class="description">Enhance your skills with guided online learning, designed for real-world success at your pace.</p>
+        </div>
+
+        <div class="hero-image reveal">
+            <img src="image/img1.png" alt="A team of medical professionals">
+        </div>
+
+        <div class="hero-actions">
+            <a class="primary-btn" href="#courses">Get Started</a>
+            <a class="secondary-btn" href="#categories">Browse Courses</a>
+        </div>
+
+        <div class="rating-card reveal">
+            <strong>5 Star Rating</strong>
+            <span>99% Users Trust Us</span>
+            <b aria-label="Five stars">★★★★★</b>
+        </div>
+
+        <div class="users-card reveal">
+            <div class="avatars" aria-hidden="true">
+                <span>AA</span><span>MA</span><span>JR</span><span>+</span>
+            </div>
+            <strong>50K+ users</strong>
+        </div>
+
+        <div class="expert-card reveal">
+            <span class="expert-avatar">AA</span>
+            <div>
+                <strong>Alex Albert</strong>
+                <small>Medical Expert</small>
+            </div>
+            <button type="button" id="messageBtn">Message Now</button>
+        </div>
+    </main>
+
+    <!-- LEARNING & STATS SECTION -->
+    <section class="learning-section">
+        <div class="feature-row">
+            <article class="feature reveal">
+                <span class="feature-icon"><i class="bi bi-collection-play"></i></span>
+                <div>
+                    <h3>Audio &amp; Video</h3>
+                    <p>Included audio and video for course</p>
+                </div>
+            </article>
+            <article class="feature reveal">
+                <span class="feature-icon"><i class="bi bi-person-workspace"></i></span>
+                <div>
+                    <h3>Virtual Classroom</h3>
+                    <p>Learn online, anytime.</p>
+                </div>
+            </article>
+            <article class="feature reveal">
+                <span class="feature-icon"><i class="bi bi-people-fill"></i></span>
+                <div>
+                    <h3>Group Learning</h3>
+                    <p>Collaborate with peers easily.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="stats-row reveal">
+            <article><strong data-count="5000">5k+</strong><span>Courses</span></article>
+            <article><strong data-count="75000">75k+</strong><span>Members</span></article>
+            <article><strong data-count="500">500+</strong><span>Mentors</span></article>
+            <article><strong>4.9</strong><span>Rating</span></article>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="features-section">
+        <div class="width-page">
+            <div class="text reveal">
+                <span class="section-pill">Why Choose Us</span>
+                <h2>Explore A Wide Range Of</h2>
+                <h3>Expert-Led Online Courses</h3>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card reveal">
+                    <span class="feature-card-icon"><i class="bi bi-bar-chart-line-fill"></i></span>
+                    <div>
+                        <h3>Progress Tracking and Certifications</h3>
+                        <p>Monitor milestones, unlock achievements, and receive certificates that showcase your educational progress.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-card-icon"><i class="bi bi-check-circle-fill"></i></span>
+                    <div>
+                        <h3>Diverse Course Selection</h3>
+                        <p>Discover an extensive catalog of subjects curated to match different learning styles and career goals.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-card-icon"><i class="bi bi-universal-access"></i></span>
+                    <div>
+                        <h3>Accessibility and Convenience</h3>
+                        <p>Study at your own pace with round-the-clock access to learning materials from any device, anywhere.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-card-icon"><i class="bi bi-chat-dots-fill"></i></span>
+                    <div>
+                        <h3>Interactive Learning Experience</h3>
+                        <p>Engage with dynamic content through live sessions, gamified modules, and real-time collaboration.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP ILLUSTRATION COURSES SECTION -->
+    <section class="top-courses-section" id="courses">
+        <div class="section-heading reveal">
+            <h2>Top Illustration <span>Courses</span></h2>
+            <p>Master the fundamentals and advanced techniques of medical practice with our most popular,<br>expert-led courses—perfect for aspiring and professional healthcare learners.</p>
+        </div>
+
+        <div class="course-grid">
+            <article class="course-card reveal">
+                <div class="course-image">
+                    <img src="image/img2.webp" alt="Clinical Medical Assistant">
+                    <span class="course-meta-left"><i class="bi bi-people"></i> 50 Students</span>
+                    <span class="course-meta-right"><i class="bi bi-clock"></i> 50 Minutes</span>
+                </div>
+                <h3>Clinical Medical Assistant (CMA) Training</h3>
+                <div class="course-footer">
+                    <span class="instructor"><i class="bi bi-person-circle"></i> Alex Albert</span>
+                    <a href="#">Enroll</a>
+                </div>
+            </article>
+
+            <article class="course-card active reveal">
+                <div class="course-image">
+                    <img src="image/img2.webp" alt="Clinical Medical Assistant">
+                    <span class="course-meta-left"><i class="bi bi-people"></i> 50 Students</span>
+                    <span class="course-meta-right"><i class="bi bi-clock"></i> 50 Minutes</span>
+                </div>
+                <h3>Clinical Medical Assistant (CMA) Training</h3>
+                <div class="course-footer">
+                    <span class="instructor"><i class="bi bi-person-circle"></i> Alex Albert</span>
+                    <a href="#">Enroll</a>
+                </div>
+            </article>
+
+            <article class="course-card reveal">
+                <div class="course-image">
+                    <img src="image/img2.webp" alt="Clinical Medical Assistant">
+                    <span class="course-meta-left"><i class="bi bi-people"></i> 50 Students</span>
+                    <span class="course-meta-right"><i class="bi bi-clock"></i> 50 Minutes</span>
+                </div>
+                <h3>Clinical Medical Assistant (CMA) Training</h3>
+                <div class="course-footer">
+                    <span class="instructor"><i class="bi bi-person-circle"></i> Alex Albert</span>
+                    <a href="#">Enroll</a>
+                </div>
+            </article>
+        </div>
+
+        <a class="courses-button" href="#">See All Courses</a>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+        <div class="products-heading reveal">
+            <h2>Proven Medical Relief,</h2>
+            <h3>Backed By Science</h3>
+        </div>
+
+        <div class="products-grid">
+            <article class="product-card reveal">
+                <div class="medicine-visual"><img src="image/img3.jpeg" alt="Gabapentin medicine bottle and capsules"></div>
+                <h3><strong>Gabapentin</strong> - Neuropathic<br>pain &amp; epilepsy</h3>
+                <p>Brain Support Capsules</p>
+            </article>
+
+            <article class="product-card reveal">
+                <div class="medicine-visual"><img src="image/img3.jpeg" alt="Gabapentin medicine bottle and capsules"></div>
+                <h3><strong>Gabapentin</strong> - Neuropathic<br>pain &amp; epilepsy</h3>
+                <p>Brain Support Capsules</p>
+            </article>
+
+            <article class="product-card reveal">
+                <div class="medicine-visual"><img src="image/img3.jpeg" alt="Gabapentin medicine bottle and capsules"></div>
+                <h3><strong>Gabapentin</strong> - Neuropathic<br>pain &amp; epilepsy</h3>
+                <p>Brain Support Capsules</p>
+            </article>
+
+            <article class="product-card reveal">
+                <div class="medicine-visual"><img src="image/img3.jpeg" alt="Gabapentin medicine bottle and capsules"></div>
+                <h3><strong>Gabapentin</strong> - Neuropathic<br>pain &amp; epilepsy</h3>
+                <p>Brain Support Capsules</p>
+            </article>
+        </div>
+
+        <a class="products-button" href="#">See All Product</a>
+    </section>
+
+    <!-- COURSE CATEGORIES SECTION -->
+    <section class="courses-section" id="categories">
+        <div class="category-heading reveal">
+            <div>
+                <span class="section-pill">Top Category</span>
+                <h2>Essential <span>Course Categories</span></h2>
+            </div>
+            <form class="category-search">
+                <input type="search" id="courseSearchInput" placeholder="Search Courses" aria-label="Search courses">
+                <select id="courseCategorySelect" aria-label="Course category">
+                    <option value="all">All Categories</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Emergency">Emergency Care</option>
+                    <option value="Clinical">Clinical Training</option>
+                </select>
+                <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+
+        <div class="category-grid">
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Healthcare course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Healthcare Management</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 500+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card active reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Diagnostic course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Diagnostic &amp; Laboratory</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 800+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Emergency care course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Emergency &amp; Critical Care</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Clinical training course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Clinical Training Programs</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Allied health course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Allied Health Sciences</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Nursing course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Nursing Specializations</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Patient support course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Patient Support &amp; Care</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+            <article class="category-card reveal" tabindex="0">
+                <div class="category-image"><img src="image/img4.jpeg" alt="Medical imaging course"></div>
+                <p class="rating"><i class="bi bi-star-fill"></i> 4.8 (250)</p>
+                <h3>Medical Imaging Technology</h3>
+                <div class="category-info"><span><i class="bi bi-film"></i> 50 Courses</span><span><i class="bi bi-people-fill"></i> 600+ Students</span><a href="#">Enroll</a></div>
+            </article>
+        </div>
+
+        <a class="courses-button" href="#">See All</a>
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section class="testimonial-section" id="reviews">
+        <div class="testimonial-header reveal">
+            <span class="section-pill">Thoughts On Us</span>
+            <h2>People Thoughts About<br><span>Relive Academy</span></h2>
+        </div>
+
+        <div class="testimonial-wrapper reveal">
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <p id="testimonialQuote">
+                    Relive Academy gave me the confidence to pursue my career in healthcare. The practical modules and video sessions were easy to follow and incredibly helpful.
+                </p>
+                <div class="testimonial-footer">
+                    <div>
+                        <strong id="testimonialName">Ayesha Rahman</strong>
+                        <small id="testimonialRole">Nursing Student</small>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+
+            <div class="testimonial-image">
+                <img src="image/img5.png" alt="Student Testimonial">
+            </div>
+        </div>
+
+        <div class="testimonial-dots" id="testimonialDots">
+            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+    </section>
+
+    <!-- CAREER GROWTH CTA BANNER -->
+    <section class="cta-banner-section reveal">
+        <div class="cta-banner">
+            <div class="cta-image">
+                <img src="image/img1.png" alt="Healthcare Professional">
+            </div>
+            <div class="cta-content">
+                <h2>Achieve Career Growth<br>With <span>Relive Academy</span></h2>
+                <p>Advance your career with expert-led programs—join 30,000+ learners at Relive Academy!</p>
+                <a href="#" class="cta-btn">Become a Member</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img src="image/logo.png" alt="Relive logo">
+                    <h2>Relive</h2>
+                </div>
+                <p>Cutting-edge anti-aging solutions designed for a healthier, more vibrant you.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Location</h4>
+                <ul>
+                    <li><a href="#">Skin Rejuvenation</a></li>
+                    <li><a href="#">Hormone Replacement</a></li>
+                    <li><a href="#">Peptide Therapy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Relive Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
