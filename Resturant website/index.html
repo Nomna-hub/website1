@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember & Spice | Complete Animated Landing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0b0b0b;
+            --bg-section: #121212;
+            --bg-card: #191919;
+            --gold: #e5a93c;
+            --gold-hover: #f5bd56;
+            --text-light: #f5f5f5;
+            --text-muted: #9e9e9e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #0b0b0b;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader-ring {
+            width: 55px;
+            height: 55px;
+            border: 3px solid rgba(229, 169, 60, 0.2);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background: var(--gold); }
+        .cursor-outline {
+            width: 36px; height: 36px;
+            border: 1.5px solid rgba(229, 169, 60, 0.55);
+            transition: width 0.2s, height 0.2s;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 6%;
+            border-bottom: 1px solid rgba(229, 169, 60, 0.15);
+        }
+
+        .logo { font-size: 1.85rem; color: #fff; text-decoration: none; }
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.92rem;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .cart-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .cart-btn:hover { background: var(--gold); color: #000; }
+
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--gold); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 6% 70px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 40px;
+            background: radial-gradient(circle at top right, rgba(229, 169, 60, 0.14), transparent 55%);
+        }
+
+        .hero-content { animation: slideUpFade 1s ease forwards; }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: rgba(229, 169, 60, 0.14);
+            color: var(--gold);
+            border-radius: 20px;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 { font-size: 4rem; line-height: 1.12; margin-bottom: 20px; }
+        .hero-content h1 span { color: var(--gold); font-style: italic; }
+        .hero-content p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 35px; max-width: 540px; }
+
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        .btn-primary {
+            padding: 14px 32px;
+            background: var(--gold);
+            color: #0b0b0b;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: var(--gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(229, 169, 60, 0.3);
+        }
+
+        .btn-outline {
+            padding: 14px 32px;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+        .hero-image { position: relative; display: flex; justify-content: center; }
+        .hero-image img {
+            width: 100%;
+            max-width: 460px;
+            border-radius: 50%;
+            border: 4px solid rgba(229, 169, 60, 0.25);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            animation: floatPlate 5s ease-in-out infinite;
+        }
+
+        /* --- ANIMATED STATS BAR --- */
+        .stats-bar {
+            background: var(--bg-section);
+            border-top: 1px solid rgba(229, 169, 60, 0.15);
+            border-bottom: 1px solid rgba(229, 169, 60, 0.15);
+            padding: 45px 6%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-box h3 { font-size: 2.5rem; color: var(--gold); margin-bottom: 5px; }
+        .stat-box p { color: var(--text-muted); font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* --- COMMON SECTION --- */
+        section { padding: 95px 6%; }
+        .section-header { text-align: center; margin-bottom: 55px; }
+        .section-header span { color: var(--gold); text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.85rem; }
+        .section-header h2 { font-size: 2.7rem; margin-top: 8px; }
+
+        /* --- ABOUT / STORY SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img { position: relative; }
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+        .exp-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gold);
+            color: #000;
+            padding: 20px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .about-text h3 { font-size: 2.2rem; margin-bottom: 18px; line-height: 1.25; }
+        .about-text p { color: var(--text-muted); margin-bottom: 20px; line-height: 1.8; }
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .features-list div { font-size: 0.95rem; }
+        .features-list i { color: var(--gold); margin-right: 8px; }
+
+        /* --- MENU SECTION --- */
+        .menu-section { background: var(--bg-section); }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid rgba(229, 169, 60, 0.35);
+            color: var(--text-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dish-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .dish-card:hover {
+            box-shadow: 0 15px 35px rgba(229, 169, 60, 0.15);
+            border-color: rgba(229, 169, 60, 0.35);
+        }
+        .dish-img { height: 220px; overflow: hidden; }
+        .dish-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .dish-card:hover .dish-img img { transform: scale(1.1); }
+        .dish-body { padding: 22px; }
+        .dish-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .dish-top h3 { font-size: 1.25rem; }
+        .dish-price { color: var(--gold); font-weight: 600; font-size: 1.1rem; }
+        .dish-body p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(229, 169, 60, 0.12);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .add-btn:hover { background: var(--gold); color: #000; }
+
+        /* --- CHEFS SECTION --- */
+        .chefs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .chef-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+        .chef-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .chef-card img { width: 100%; height: 300px; object-fit: cover; }
+        .chef-info { padding: 20px; }
+        .chef-info h4 { font-size: 1.3rem; margin-bottom: 5px; }
+        .chef-info span { color: var(--gold); font-size: 0.85rem; }
+
+        /* --- TESTIMONIALS SLIDER --- */
+        .reviews-section { background: var(--bg-section); text-align: center; }
+        .review-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 45px 35px;
+            border-radius: 18px;
+            border: 1px solid rgba(229, 169, 60, 0.2);
+            position: relative;
+        }
+        .stars { color: var(--gold); margin-bottom: 15px; font-size: 1.1rem; }
+        .review-text { font-size: 1.1rem; font-style: italic; color: #ddd; margin-bottom: 20px; line-height: 1.7; }
+        .reviewer-name { font-weight: 600; color: var(--gold); }
+        .slider-controls { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
+        .slider-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .slider-btn:hover { background: var(--gold); color: #000; }
+
+        /* --- RESERVATION SECTION --- */
+        .reserve-box {
+            background: linear-gradient(135deg, #1b1712, #111111);
+            border: 1px solid rgba(229, 169, 60, 0.25);
+            border-radius: 20px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .reserve-form { display: grid; gap: 15px; }
+        .reserve-form input, .reserve-form select {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 14px;
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+        }
+        .reserve-form select option { background: #191919; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #070707;
+            padding: 65px 6% 25px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 { color: var(--gold); margin-bottom: 18px; font-size: 1.25rem; }
+        .footer-col p, .footer-col a { color: var(--text-muted); font-size: 0.9rem; display: block; margin-bottom: 10px; text-decoration: none; }
+        .footer-col a:hover { color: var(--gold); }
+        .social-icons { display: flex; gap: 12px; margin-top: 15px; }
+        .social-icons a {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(229, 169, 60, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold);
+        }
+        .social-icons a:hover { background: var(--gold); color: #000; }
+        .copyright { text-align: center; border-top: 1px solid #1a1a1a; padding-top: 20px; color: #777; font-size: 0.85rem; }
+
+        /* --- CART DRAWER --- */
+        .cart-drawer {
+            position: fixed; top: 0; right: -400px; width: 350px; height: 100vh;
+            background: #141414; border-left: 1px solid rgba(229, 169, 60, 0.25);
+            z-index: 2000; padding: 25px; display: flex; flex-direction: column;
+            transition: right 0.4s ease;
+        }
+        .cart-drawer.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #262626; padding-bottom: 15px; }
+        .close-cart { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .cart-items { flex: 1; overflow-y: auto; margin: 20px 0; }
+        .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #222; font-size: 0.9rem; }
+        .cart-footer { border-top: 1px solid #262626; padding-top: 15px; }
+
+        /* --- SCROLL REVEAL & KEYFRAMES --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @keyframes floatPlate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(3deg); }
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 920px) {
+            .hero, .about-grid, .reserve-box { grid-template-columns: 1fr; }
+            .hero { text-align: center; }
+            .hero-content p { margin: 0 auto 30px; }
+            .hero-btns { justify-content: center; }
+            .exp-badge { right: 10px; bottom: 10px; }
+            .cursor-dot, .cursor-outline { display: none; }
+        }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed; top: 70px; left: -100%; width: 100%;
+                background: #121212; flex-direction: column; padding: 30px 0; transition: 0.4s;
+            }
+            .nav-links.active { left: 0; }
+            .hero-content h1 { font-size: 2.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-ring"></div>
+        <p style="color: var(--gold); letter-spacing: 2px; font-size: 0.9rem;">EMBER & SPICE</p>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Navbar -->
+    <header id="navbar">
+        <a href="#" class="logo">Ember<span>&</span>Spice</a>
+        <div class="menu-toggle" id="mobile-btn"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#chefs">Chefs</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#reserve">Book Table</a></li>
+            <li><button class="cart-btn" id="open-cart"><i class="fas fa-shopping-bag"></i> (<span id="cart-count">0</span>)</button></li>
+        </ul>
+    </header>
+
+    <!-- 1. HERO LANDING SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-fire"></i> AUTHENTIC CHARCOAL & FINE DINING</span>
+            <h1>Where Every Bite Tells A <span>Royal Story</span></h1>
+            <p>Experience sizzling live BBQ, aromatic traditional Karahis, and handcrafted mocktails served in a warm luxury ambiance.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-primary">Explore Full Menu</a>
+                <a href="#reserve" class="btn-outline">Reserve a Table</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Signature Dish">
+        </div>
+    </section>
+
+    <!-- 2. ANIMATED COUNTERS BAR -->
+    <div class="stats-bar reveal" id="stats-section">
+        <div class="stat-box">
+            <h3 class="counter" data-target="15">0</h3>
+            <p>YEARS OF EXCELLENCE</p>
+        </div>
+        <div class="stat-box">
+            <h3 class="counter" data-target="85">0</h3>
+            <p>SIGNATURE DISHES</p>
+        </div>
+        <div class="stat-box">
+            <h3 class="counter" data-target="12">0</h3>
+            <p>MASTER CHEFS</p>
+        </div>
+        <div class="stat-box">
+            <h3 class="counter" data-target="45000">0</h3>
+            <p>HAPPY DINERS</p>
+        </div>
+    </div>
+
+    <!-- 3. OUR STORY / ABOUT SECTION -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-img reveal">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Restaurant Ambiance">
+                <div class="exp-badge">
+                    <span style="font-size: 1.6rem; display: block;">100%</span>
+                    Fresh & Halal
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <span style="color: var(--gold); letter-spacing: 2px; font-size: 0.85rem;">OUR CULINARY HERITAGE</span>
+                <h3>Tradition Blended With Modern Hospitality</h3>
+                <p>Founded with a passion for authentic flavors, Ember & Spice brings together age-old spice recipes and live charcoal grilling techniques. Every meal is cooked fresh to order using organic ingredients.</p>
+                <div class="features-list">
+                    <div><i class="fas fa-check-circle"></i> Live Charcoal Grill</div>
+                    <div><i class="fas fa-check-circle"></i> Family Private Halls</div>
+                    <div><i class="fas fa-check-circle"></i> Organic Spices</div>
+                    <div><i class="fas fa-check-circle"></i> Express Delivery</div>
+                </div>
+                <a href="#reserve" class="btn-primary">Book Your Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <div class="section-header reveal">
+            <span>Culinary Delights</span>
+            <h2>Our Signature Menu</h2>
+        </div>
+
+        <div class="filter-tabs reveal">
+            <button class="tab-btn active" data-category="all">All Dishes</button>
+            <button class="tab-btn" data-category="karahi">Karahi & Handi</button>
+            <button class="tab-btn" data-category="bbq">Live BBQ</button>
+            <button class="tab-btn" data-category="drinks">Drinks & Sweet</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="dish-card tilt-card reveal" data-cat="karahi">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" alt="Shinwari Karahi">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Shinwari Mutton Karahi</h3>
+                        <span class="dish-price">Rs. 2,400</span>
+                    </div>
+                    <p>Tender mutton cooked in traditional wok with fresh tomatoes, green chilies, and black pepper.</p>
+                    <button class="add-btn" onclick="addToCart('Shinwari Mutton Karahi', 2400)">+ Add to Order</button>
+                </div>
+            </div>
+
+            <div class="dish-card tilt-card reveal" data-cat="bbq">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" alt="Malai Boti">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Smoky Malai Boti</h3>
+                        <span class="dish-price">Rs. 1,150</span>
+                    </div>
+                    <p>Creamy boneless chicken cubes marinated in fresh cream, mild herbs, and grilled on charcoal.</p>
+                    <button class="add-btn" onclick="addToCart('Smoky Malai Boti', 1150)">+ Add to Order</button>
+                </div>
+            </div>
+
+            <div class="dish-card tilt-card reveal" data-cat="karahi">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Zafrani Biryani">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Royal Zafrani Biryani</h3>
+                        <span class="dish-price">Rs. 850</span>
+                    </div>
+                    <p>Long-grain basmati rice layered with saffron, caramelized onions, and spiced chicken.</p>
+                    <button class="add-btn" onclick="addToCart('Royal Zafrani Biryani', 850)">+ Add to Order</button>
+                </div>
+            </div>
+
+            <div class="dish-card tilt-card reveal" data-cat="bbq">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Lamb Chops">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Chargrilled Lamb Chops</h3>
+                        <span class="dish-price">Rs. 2,250</span>
+                    </div>
+                    <p>Juicy lamb chops seasoned with crushed coriander, garlic, and roasted over live embers.</p>
+                    <button class="add-btn" onclick="addToCart('Chargrilled Lamb Chops', 2250)">+ Add to Order</button>
+                </div>
+            </div>
+
+            <div class="dish-card tilt-card reveal" data-cat="drinks">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Mint Margarita">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Chilled Mint Margarita</h3>
+                        <span class="dish-price">Rs. 350</span>
+                    </div>
+                    <p>Refreshing slush of garden-fresh mint leaves, tangy lime juice, and sparkling soda.</p>
+                    <button class="add-btn" onclick="addToCart('Chilled Mint Margarita', 350)">+ Add to Order</button>
+                </div>
+            </div>
+
+            <div class="dish-card tilt-card reveal" data-cat="drinks">
+                <div class="dish-img">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=600&q=80" alt="Gulab Jamun">
+                </div>
+                <div class="dish-body">
+                    <div class="dish-top">
+                        <h3>Warm Gulab Jamun</h3>
+                        <span class="dish-price">Rs. 450</span>
+                    </div>
+                    <p>Soft khoya dumplings soaked in rose and cardamom syrup, garnished with pistachios.</p>
+                    <button class="add-btn" onclick="addToCart('Warm Gulab Jamun', 450)">+ Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MASTER CHEFS SECTION -->
+    <section id="chefs">
+        <div class="section-header reveal">
+            <span>Culinary Artists</span>
+            <h2>Meet Our Master Chefs</h2>
+        </div>
+        <div class="chefs-grid">
+            <div class="chef-card reveal">
+                <img src="https://images.unsplash.com/photo-1583394265211-126d977e2734?auto=format&fit=crop&w=600&q=80" alt="Head Chef">
+                <div class="chef-info">
+                    <h4>Chef Tariq Mahmood</h4>
+                    <span>Executive Head Chef</span>
+                </div>
+            </div>
+            <div class="chef-card reveal">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80" alt="BBQ Specialist">
+                <div class="chef-info">
+                    <h4>Chef Kamran Ali</h4>
+                    <span>Live BBQ & Grill Master</span>
+                </div>
+            </div>
+            <div class="chef-card reveal">
+                <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=600&q=80" alt="Dessert Chef">
+                <div class="chef-info">
+                    <h4>Chef Ayesha Khan</h4>
+                    <span>Pastry & Dessert Specialist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS SLIDER -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header reveal">
+            <span>Guest Love</span>
+            <h2>What Our Diners Say</h2>
+        </div>
+        <div class="review-container reveal">
+            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="review-text" id="review-text">"Hands down the best Shinwari Karahi and Malai Boti in town! The ambiance is super classy and service was fast."</p>
+            <div class="reviewer-name" id="reviewer-name">— Bilal Ahmed, Food Blogger</div>
+            <div class="slider-controls">
+                <button class="slider-btn" id="prev-review"><i class="fas fa-arrow-left"></i></button>
+                <button class="slider-btn" id="next-review"><i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TABLE RESERVATION SECTION -->
+    <section id="reserve">
+        <div class="reserve-box reveal">
+            <div>
+                <span style="color: var(--gold); letter-spacing: 2px; font-size: 0.85rem;">VIP DINING</span>
+                <h2 style="font-size: 2.5rem; margin: 10px 0 15px;">Reserve Your Table</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Planning a family dinner, birthday, or corporate meetup? Book your spot online in seconds.</p>
+                <p><i class="fas fa-phone-alt" style="color: var(--gold); margin-right: 8px;"></i> +92 300 9876543</p>
+                <p style="margin-top: 8px;"><i class="fas fa-clock" style="color: var(--gold); margin-right: 8px;"></i> Open Daily: 1:00 PM – 1:00 AM</p>
+            </div>
+            <form class="reserve-form" id="reserve-form">
+                <input type="text" id="guest-name" placeholder="Your Full Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="date" required>
+                <select>
+                    <option>2 Guests</option>
+                    <option>4 Guests</option>
+                    <option>6 Guests</option>
+                    <option>VIP Family Hall (10+ Guests)</option>
+                </select>
+                <button type="submit" class="btn-primary">Confirm Table Booking</button>
+                <p id="reserve-status" style="color: var(--gold); font-size: 0.9rem;"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="display:inline-block; margin-bottom: 15px;">Ember<span>&</span>Spice</a>
+                <p>Serving authentic charcoal grill and royal traditional cuisine with unmatched hospitality.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">Our Story</a>
+                <a href="#menu">Signature Menu</a>
+                <a href="#reserve">Book a Table</a>
+            </div>
+            <div class="footer-col">
+                <h4>Location & Hours</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--gold);"></i> Main Food Boulevard, Block 4</p>
+                <p>Mon - Fri: 1:00 PM - 12:30 AM</p>
+                <p>Sat - Sun: 1:00 PM - 02:00 AM</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Ember & Spice Restaurant. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- SLIDE-IN CART DRAWER -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 600;">
+                <span>Total Bill:</span>
+                <span style="color: var(--gold);">Rs. <span id="cart-total">0</span></span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="checkoutOrder()">Place Order Now</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Preloader Hide
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 500);
+        });
+
+        // 2. Custom Cursor
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = `${e.clientX}px`;
+            dot.style.top = `${e.clientY}px`;
+            outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: "forwards" });
+        });
+
+        // 3. Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // 4. Scroll Reveal & Animated Number Counters
+        let countersStarted = false;
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.id === 'stats-section' && !countersStarted) {
+                        startCounters();
+                        countersStarted = true;
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(el => observer.observe(el));
+
+        function startCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 60;
+                let current = 0;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current) + '+';
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target.toLocaleString() + '+';
+                    }
+                };
+                update();
+            });
+        }
+
+        // 5. Menu Filter Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const dishCards = document.querySelectorAll('.dish-card');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.getAttribute('data-category');
+                dishCards.forEach(card => {
+                    card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // 6. 3D Tilt Hover Effect
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const rotateX = (((e.clientY - rect.top) / rect.height) - 0.5) * -10;
+                const rotateY = (((e.clientX - rect.left) / rect.width) - 0.5) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+
+        // 7. Testimonials Slider
+        const reviews = [
+            { text: '"Hands down the best Shinwari Karahi and Malai Boti in town! The ambiance is super classy and service was fast."', name: '— Bilal Ahmed, Food Blogger' },
+            { text: '"We hosted our family dinner in their VIP hall. Every dish arrived piping hot and full of authentic charcoal flavor."', name: '— Dr. Sana Tariq, Regular Guest' },
+            { text: '"Their Zafrani Biryani and Mint Margarita are unmatched. Definitely my favorite weekend dining spot!"', name: '— Usman Raza, Entrepreneur' }
+        ];
+        let reviewIdx = 0;
+        document.getElementById('next-review').addEventListener('click', () => {
+            reviewIdx = (reviewIdx + 1) % reviews.length;
+            updateReview();
+        });
+        document.getElementById('prev-review').addEventListener('click', () => {
+            reviewIdx = (reviewIdx - 1 + reviews.length) % reviews.length;
+            updateReview();
+        });
+        function updateReview() {
+            document.getElementById('review-text').innerText = reviews[reviewIdx].text;
+            document.getElementById('reviewer-name').innerText = reviews[reviewIdx].name;
+        }
+
+        // 8. Mobile Navbar Toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const navLinks = document.getElementById('nav-links');
+        mobileBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('active')));
+
+        // 9. Cart Logic
+        let cart = [];
+        const cartDrawer = document.getElementById('cart-drawer');
+        document.getElementById('open-cart').addEventListener('click', () => cartDrawer.classList.add('open'));
+        document.getElementById('close-cart').addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            cartDrawer.classList.add('open');
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items');
+            document.getElementById('cart-count').innerText = cart.length;
+            let total = 0;
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your cart is empty.</p>';
+            } else {
+                list.innerHTML = cart.map(item => {
+                    total += item.price;
+                    return `<div class="cart-item"><span>${item.name}</span><span style="color: var(--gold);">Rs. ${item.price}</span></div>`;
+                }).join('');
+            }
+            document.getElementById('cart-total').innerText = total.toLocaleString();
+        }
+
+        function checkoutOrder() {
+            if (!cart.length) return alert('Pehle menu se koi dish select karein!');
+            alert('Shukriya! Aapka order confirm ho gaya hai aur kitchen mein bhej diya gaya hai.');
+            cart = [];
+            updateCartUI();
+            cartDrawer.classList.remove('open');
+        }
+
+        // 10. Reservation Submit
+        document.getElementById('reserve-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value;
+            document.getElementById('reserve-status').innerText = `Shukriya ${name}! Aapki VIP table reserve ho gayi hai.`;
+            this.reset();
+        });
+    </script>
+</body>
+</html>
